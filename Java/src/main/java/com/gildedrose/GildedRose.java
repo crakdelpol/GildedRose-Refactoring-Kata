@@ -1,5 +1,7 @@
 package com.gildedrose;
 
+import java.util.Arrays;
+
 class GildedRose {
     Item[] items;
 
@@ -8,13 +10,12 @@ class GildedRose {
     }
 
     public void updateQuality() {
-        for (int i = 0; i < items.length; i++) {
-            Item item = items[i];
+        Arrays.stream(items).forEach(item -> {
             boolean isBrie = item.name.equals("Aged Brie");
             boolean isBackstagePass = item.name.equals("Backstage passes to a TAFKAL80ETC concert");
             boolean isSulfuras = item.name.equals("Sulfuras, Hand of Ragnaros");
             updateQuality(item, isBrie, isBackstagePass, isSulfuras);
-        }
+        });
     }
 
     private void updateQuality(Item item, boolean isBrie, boolean isBackstagePass, boolean isSulfuras) {
