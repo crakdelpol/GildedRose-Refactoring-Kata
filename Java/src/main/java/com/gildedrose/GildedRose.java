@@ -15,7 +15,7 @@ class GildedRose {
             boolean isBackstagePass = item.name.equals("Backstage passes to a TAFKAL80ETC concert");
             boolean isSulfuras = item.name.equals("Sulfuras, Hand of Ragnaros");
             if (isSulfuras) {
-                updateQualitySulfuras(item, isBrie, isBackstagePass);
+                updateQualitySulfuras(item);
             } else {
                 updateQuality(item, isBrie, isBackstagePass, false);
             }
@@ -71,37 +71,7 @@ class GildedRose {
             }
         }
     }
-    private void updateQualitySulfuras(Item item, boolean isBrie, boolean isBackstagePass) {
-        if (isBrie || isBackstagePass) {
-            if (item.quality < 50) {
-                item.quality = item.quality + 1;
-
-                if (isBackstagePass) {
-                    if (item.sellIn < 11) {
-                        if (item.quality < 50) {
-                            item.quality = item.quality + 1;
-                        }
-                    }
-
-                    if (item.sellIn < 6) {
-                        if (item.quality < 50) {
-                            item.quality = item.quality + 1;
-                        }
-                    }
-                }
-            }
-        }
-
-        if (item.sellIn < 0) {
-            if (!isBrie) {
-                if (isBackstagePass) {
-                    item.quality = 0;
-                }
-            } else {
-                if (item.quality < 50) {
-                    item.quality = item.quality + 1;
-                }
-            }
-        }
+    private void updateQualitySulfuras(Item item) {
+        // do nothing
     }
 }
