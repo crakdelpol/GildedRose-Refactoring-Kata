@@ -12,13 +12,12 @@ class GildedRose {
             boolean isBrie = items[i].name.equals("Aged Brie");
             boolean isBackstagePass = items[i].name.equals("Backstage passes to a TAFKAL80ETC concert");
             boolean isSulfuras = items[i].name.equals("Sulfuras, Hand of Ragnaros");
-            updateQuality(isBrie, isBackstagePass, i, isSulfuras);
+            updateQuality(i, isBrie, isBackstagePass, isSulfuras);
         }
     }
 
-    private void updateQuality(boolean isBrie, boolean isBackstagePass, int i, boolean isSulfuras) {
-        if (!isBrie
-                && !isBackstagePass) {
+    private void updateQuality(int i, boolean isBrie, boolean isBackstagePass, boolean isSulfuras) {
+        if (!isBrie && !isBackstagePass) {
             if (items[i].quality > 0) {
                 if (!isSulfuras) {
                     items[i].quality = items[i].quality - 1;
