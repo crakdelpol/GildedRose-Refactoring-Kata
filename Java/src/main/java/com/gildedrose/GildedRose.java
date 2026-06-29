@@ -57,10 +57,13 @@ class GildedRose {
             return;
         }
 
+        if(isSulfuras){
+            new SulfurasQualityUpdaterStrategy().update(item);
+            return;
+        }
+
         if (item.quality > 0) {
-            if (!isSulfuras) {
-                item.quality = item.quality - 1;
-            }
+            item.quality = item.quality - 1;
         }
 
 
