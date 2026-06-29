@@ -9,22 +9,15 @@ class GildedRose {
 
     public void updateQuality() {
         for (int i = 0; i < items.length; i++) {
-            boolean isBrie = items[i].name.equals("Aged Brie");
-            boolean isBackstagePass = items[i].name.equals("Backstage passes to a TAFKAL80ETC concert");
-            boolean isSulfuras = items[i].name.equals("Sulfuras, Hand of Ragnaros");
-            updateQuality(i, isBrie, isBackstagePass, isSulfuras);
-        }
-    }
-
-    private void updateQuality(int i, boolean isBrie, boolean isBackstagePass, boolean isSulfuras) {
-        if (isBrie) {
-            updateAgedBrie(i);
-        } else if (isBackstagePass) {
-            updateBackstagePass(i);
-        } else if (isSulfuras) {
-            updateSulfuras(i);
-        } else {
-            updateNormalItem(i);
+            if (items[i].name.equals("Aged Brie")) {
+                updateAgedBrie(i);
+            } else if (items[i].name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                updateBackstagePass(i);
+            } else if (items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
+                updateSulfuras(i);
+            } else {
+                updateNormalItem(i);
+            }
         }
     }
 
