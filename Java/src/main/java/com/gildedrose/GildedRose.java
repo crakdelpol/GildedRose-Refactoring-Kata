@@ -61,11 +61,6 @@ class GildedRose {
             new SulfurasQualityUpdaterStrategy().update(item);
             return;
         }
-
-        if (item.quality > 0) {
-            item.quality = item.quality - 1;
-        }
-
-
+        new StandardQualityUpdaterStrategy().update(item);
     }
 }
