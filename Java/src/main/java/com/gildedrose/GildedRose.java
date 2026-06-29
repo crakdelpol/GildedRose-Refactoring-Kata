@@ -13,12 +13,16 @@ class GildedRose {
             boolean isBrie = item.name.equals("Aged Brie");
             boolean isBackstagePass = item.name.equals("Backstage passes to a TAFKAL80ETC concert");
             boolean isSulfuras = item.name.equals("Sulfuras, Hand of Ragnaros");
-            updateQualityPrivate(item, isBrie, isBackstagePass, isSulfuras);
+            updateQualityPrivate(item);
             updateSellIn(item, isBrie, isBackstagePass, isSulfuras);
         }
     }
 
     interface QualityUpdaterStrategy {
+        void update(Item item);
+    }
+
+    interface SellInUpdaterStrategy {
         void update(Item item);
     }
 
@@ -46,21 +50,26 @@ class GildedRose {
         }
     }
 
-    private void updateQualityPrivate(Item item, boolean isBrie, boolean isBackstagePass, boolean isSulfuras) {
+    static class QualityUpdaterFactory {
+        static QualityUpdaterStrategy of(Item item) {
+            boolean isBrie = item.name.equals("Aged Brie");
+            boolean isBackstagePass = item.name.equals("Backstage passes to a TAFKAL80ETC concert");
+            boolean isSulfuras = item.name.equals("Sulfuras, Hand of Ragnaros");
+            if (isBrie){
+                return new BrieQualityUpdater();
+            }
+            if(isBackstagePass){
+                return new BackStageQualityUpdaterStrategy();
+            }
+            if(isSulfuras){
+                return new SulfurasQualityUpdaterStrategy();
+            }
 
-        if (isBrie){
-            new BrieQualityUpdater().update(item);
-            return;
+            return new StandardQualityUpdaterStrategy();
         }
-        if(isBackstagePass){
-            new BackStageQualityUpdaterStrategy().update(item);
-            return;
-        }
+    }
 
-        if(isSulfuras){
-            new SulfurasQualityUpdaterStrategy().update(item);
-            return;
-        }
-        new StandardQualityUpdaterStrategy().update(item);
+    private void updateQualityPrivate(Item item) {
+        QualityUpdaterFactory.of(item).update(item);
     }
 }
