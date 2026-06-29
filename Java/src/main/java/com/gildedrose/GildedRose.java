@@ -18,6 +18,10 @@ class GildedRose {
         }
     }
 
+    interface QualityUpdaterStrategy {
+        void update(Item item);
+    }
+
     private void updateSellIn(Item item, boolean isBrie, boolean isBackstagePass, boolean isSulfuras) {
         if (!isSulfuras) {
             item.sellIn = item.sellIn - 1;
@@ -44,7 +48,11 @@ class GildedRose {
 
     private void updateQualityPrivate(Item item, boolean isBrie, boolean isBackstagePass, boolean isSulfuras) {
 
-        if (!isBrie && !isBackstagePass) {
+        if (isBrie){
+            new BrieQualityUpdater().update(item);
+            return;
+        }
+        if (!isBackstagePass) {
             if (item.quality > 0) {
                 if (!isSulfuras) {
                     item.quality = item.quality - 1;
@@ -54,17 +62,15 @@ class GildedRose {
             if (item.quality < 50) {
                 item.quality = item.quality + 1;
 
-                if (isBackstagePass) {
-                    if (item.sellIn < 11) {
-                        if (item.quality < 50) {
-                            item.quality = item.quality + 1;
-                        }
+                if (item.sellIn < 11) {
+                    if (item.quality < 50) {
+                        item.quality = item.quality + 1;
                     }
+                }
 
-                    if (item.sellIn < 6) {
-                        if (item.quality < 50) {
-                            item.quality = item.quality + 1;
-                        }
+                if (item.sellIn < 6) {
+                    if (item.quality < 50) {
+                        item.quality = item.quality + 1;
                     }
                 }
             }
