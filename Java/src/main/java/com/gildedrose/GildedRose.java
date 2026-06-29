@@ -52,27 +52,14 @@ class GildedRose {
             new BrieQualityUpdater().update(item);
             return;
         }
-        if (!isBackstagePass) {
-            if (item.quality > 0) {
-                if (!isSulfuras) {
-                    item.quality = item.quality - 1;
-                }
-            }
-        } else {
-            if (item.quality < 50) {
-                item.quality = item.quality + 1;
+        if(isBackstagePass){
+            new BackStageQualityUpdaterStrategy().update(item);
+            return;
+        }
 
-                if (item.sellIn < 11) {
-                    if (item.quality < 50) {
-                        item.quality = item.quality + 1;
-                    }
-                }
-
-                if (item.sellIn < 6) {
-                    if (item.quality < 50) {
-                        item.quality = item.quality + 1;
-                    }
-                }
+        if (item.quality > 0) {
+            if (!isSulfuras) {
+                item.quality = item.quality - 1;
             }
         }
 
