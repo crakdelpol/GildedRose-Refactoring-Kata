@@ -22,58 +22,18 @@ class GildedRose {
     }
 
     private void updateNormalItem(int i) {
-        if (items[i].quality > 0) {
-            items[i].quality = items[i].quality - 1;
-        }
-
-        items[i].sellIn = items[i].sellIn - 1;
-
-        if (items[i].sellIn < 0) {
-            if (items[i].quality > 0) {
-                items[i].quality = items[i].quality - 1;
-            }
-        }
+        new NormalItemUpdater().update(items[i]);
     }
 
     private void updateAgedBrie(int i) {
-        if (items[i].quality < 50) {
-            items[i].quality = items[i].quality + 1;
-        }
-
-        items[i].sellIn = items[i].sellIn - 1;
-
-        if (items[i].sellIn < 0) {
-            if (items[i].quality < 50) {
-                items[i].quality = items[i].quality + 1;
-            }
-        }
+        new AgedBrieUpdater().update(items[i]);
     }
 
     private void updateBackstagePass(int i) {
-        if (items[i].quality < 50) {
-            items[i].quality = items[i].quality + 1;
-
-            if (items[i].sellIn < 11) {
-                if (items[i].quality < 50) {
-                    items[i].quality = items[i].quality + 1;
-                }
-            }
-
-            if (items[i].sellIn < 6) {
-                if (items[i].quality < 50) {
-                    items[i].quality = items[i].quality + 1;
-                }
-            }
-        }
-
-        items[i].sellIn = items[i].sellIn - 1;
-
-        if (items[i].sellIn < 0) {
-            items[i].quality = 0;
-        }
+        new BackstagePassUpdater().update(items[i]);
     }
 
     private void updateSulfuras(int i) {
-        // Legendary item: never changes quality nor sellIn.
+        new SulfurasUpdater().update(items[i]);
     }
 }
